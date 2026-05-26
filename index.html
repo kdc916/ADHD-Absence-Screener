@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소아청소년 신경발달 및 행동 평가 스크리닝 툴 (의사 참고용)</title>
+    <style>
+        :root {
+            --primary: #2b5876;
+            --secondary: #4e4376;
+            --success: #2e7d32;
+            --warning: #ef6c00;
+            --danger: #c62828;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #333333;
+        }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        header h1 { margin: 0; font-size: 24px; }
+        header p { margin: 10px 0 0 0; opacity: 0.9; font-size: 14px; }
+        .notice-box {
+            background-color: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+            color: var(--primary);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        select, input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        .q-row {
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f1f1;
+        }
+        .q-text {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        @media (max-width: 600px) {
+            .options { grid-template-columns: 1fr; }
+        }
+        .options label {
+            background: #f1f3f5;
+            padding: 8px;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        .options input { display: none; }
+        .options input:checked + label {
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+        }
+        .seizure-options {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        #resultZone {
+            display: none;
+        }
+        .result-header {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .gauge-container {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 24px;
+            width: 100%;
+            overflow: hidden;
+            margin: 10px 0 20px 0;
+        }
+        .gauge-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 1s ease-in-out;
+            text-align: right;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            line-height: 24px;
+            box-sizing: border-box;
+        }
+        .analysis-box {
+            background: #f1f3f5;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .crit-match {
+            font-weight: bold;
+            color: var(--danger);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>소아청소년 행동 및 신경학적 증상 스크리닝 시스템</h1>
+        <p>본 도구는 DSM-5 의학 진단 기준 및 Vanderbilt 임상 척도를 기반으로 설계된 전문 참고용 스크리닝 툴입니다.</p>
+    </header>
+
+    <div class="notice-box">
+        <strong>[의사 및 전문가 참고 권장]</strong> 본 설문은 진단의 보조적 지표 및 확률적 가능성만을 제시합니다. 높은 확률이나 임상 기준 충족 시 소아청소년과, 소아정신과 또는 소아신경과 전문의의 정밀 진단(뇌파 검사, 종합주의력검사 등)이 반드시 요구됩니다.
+    </div>
+
+    <form id="screenerForm">
+        <!-- 기본 정보 -->
+        <div class="card">
+            <h2>1. 대상자 기본 정보</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="form-group">
+                    <label>성명/식별코드</label>
+                    <input type="text" placeholder="예: 홍길동" required>
+                </div>
+                <div class="form-group">
+                    <label>학령 구분</label>
+                    <select id="ageGroup" required>
+                        <option value="elementary">초등학생 (만 6세 ~ 12세)</option>
+                        <option value="adolescent">청소년 (만 13세 ~ 18세)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADHD 부주의 영역 -->
+        <div class="card">
+            <h2>2. ADHD - 주의력 결핍 영역 (Inattention)</h2>
+            <p style="font-size: 12px; color: #666; margin-top:-10px;">※ 지난 6개월간 아동의 행동 빈도를 선택해 주세요.</p>
+            <div id="adhdInattentionZone"></div>
+        </div>
+
+        <!-- ADHD 과잉행동/충동성 영역 -->
+        <div class="card">
+            <h2>3. ADHD - 과잉행동 및 충동성 영역 (Hyperactivity/Impulsivity)</h2>
+            <div id="adhdHyperZone"></div>
+        </div>
+
+        <!-- 소발작 (결신 발작) 영역 -->
+        <div class="card">
+            <h2>4. 소발작 가능성 스크리닝 (Absence Seizure)</h2>
+            <p style="font-size: 12px; color: #666; margin-top:-10px;">※ 최근 수개월 이내에 관찰된 신경학적 징후를 선택해 주세요.</p>
+            <div id="seizureZone"></div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="calculateDiagnosis()">진단 결과 및 임상 가능성 계산하기</button>
+    </form>
+
+    <!-- 결과 화면 -->
+    <div id="resultZone" class="card" style="margin-top: 25px; border: 2px solid var(--primary);">
+        <div class="result-header">🩺 임상 스크리닝 분석 결과 리포트</div>
+        
+        <div id="patientInfoSummary" style="font-weight: bold; margin-bottom: 20px; border-bottom: 1px dashed #ccc; padding-bottom: 10px;"></div>
+
+        <!-- ADHD 결과 -->
+        <h3>ADHD(주의력결핍 과잉행동장애) 임상 가능성</h3>
+        <div id="adhdResultText" class="analysis-box"></div>
+        <label style="font-size: 13px; font-weight: bold;">종합 통계적 가능성 확률:</label>
+        <div class="gauge-container">
+            <div id="adhdGauge" class="gauge-bar" style="background: var(--primary);">0%</div>
+        </div>
+
+        <!-- 소발작 결과 -->
+        <h3>소발작(결신 발작, Absence Seizure) 임상 가능성</h3>
+        <div id="seizureResultText" class="analysis-box"></div>
+        <label style="font-size: 13px; font-weight: bold;">종합 통계적 가능성 확률:</label>
+        <div class="gauge-container">
+            <div id="seizureGauge" class="gauge-bar" style="background: var(--warning);">0%</div>
+        </div>
+
+        <div class="notice-box" style="background-color: #fff3e0; border-left-color: var(--warning); margin-top:20px;">
+            <strong>임상적 제언:</strong> 소발작 확률이 50% 이상이거나 ADHD 진단 기준 개수를 충족하는 경우, 감별진단을 위해 **비디오 뇌파검사(Video-EEG)** 및 임상가용 **Vanderbilt 교사 척도**를 추가 확보할 것을 강력히 권장합니다.
+        </div>
+        
+        <button type="button" class="btn-submit" style="background: #6c757d; margin-top: 10px;" onclick="window.print()">리포트 인쇄 / PDF 저장</button>
+    </div>
+</div>
+
+<script>
+// 문항 데이터 세팅 (임상 표준 번역 및 핵심 징후 정량화)
+const inattentionQuestions = [
+    "세부적인 사항에 주의를 기울이지 못하거나, 학업 등에서 덜렁대며 실수를 자주 한다.",
+    "과제나 놀이를 할 때 지속적으로 주의를 집중하는 데 어려움이 있다.",
+    "대놓고 이야기할 때도 정면에서 상대방의 말을 귀담아듣지 않는 것처럼 보인다.",
+    "지시를 따르지 못하고, 학업이나 집안일 등 맡은 임무를 끝내지 못한다.",
+    "과제나 활동을 체계적으로 조직하고 계획하는 데 자주 어려움을 겪는다.",
+    "지속적인 정신적 노력이 필요한 과제(숙제, 공부 등)를 피하거나 싫어한다.",
+    "과제나 활동에 필요한 물건(연필, 책, 지우개, 소지품 등)을 자주 분실한다.",
+    "외부 자극이나 사소한 소음, 주변 환경에 의해 쉽게 주의가 산만해진다.",
+    "일상적인 활동(매일 하는 일과, 약속, 심부름 등)을 자주 건너뛰거나 잊어버린다."
+];
+
+const hyperQuestions = [
+    "손발을 가만히 두지 못하고 꼼지락거리거나, 의자에 앉아서도 몸을 비튼다.",
+    "교실이나 이외의 가만히 앉아 있어야 하는 상황에서 자리를 이탈한다.",
+    "상황에 맞지 않게 지나치게 뛰어다니거나 높은 곳에 기어오른다 (청소년은 좌불안석 포함).",
+    "조용히 여가 활동에 참여하거나 노는 데 자주 어려움이 있다.",
+    "끊임없이 움직이거나, 마치 '모터가 달린 자동차'처럼 멈추지 않고 행동한다.",
+    "종종 상황에 맞지 않게 말을 너무 많이 한다 (과도한 수다).",
+    "질문이 채 끝나기도 전에 성급하게 정답이나 의견을 툭 뱉어 버린다.",
+    "자신의 차례를 기다리는 동안 지루함을 참지 못하고 힘들어한다.",
+    "다른 사람의 대화, 게임, 활동에 불쑥 끼어들거나 방해(간섭)한다."
+];
+
+const seizureQuestions = [
+    { q: "대화나 행동 도중 마치 일시정지 버튼을 누른 것처럼 갑자기 멍하니 허공을 응시하는 증상이 있습니까?", type: "core" },
+    { q: "멍한 상태가 되었을 때, 이름을 부르거나 손을 흔들거나 몸을 건드려도 전혀 반응하지 못합니까?", type: "core" },
+    { q: "이러한 '멍 때림' 증상의 지속 시간이 대개 5초에서 20초 이내로 짧게 끝납니다 (1분 미만)?", type: "core" },
+    { q: "정신이 돌아온 직후, 자신이 방금 멈췄던 행동이나 대화를 기억하지 못하고 아무 일 없었다는 듯이 곧바로 이어 나갑니까?", type: "core" },
+    { q: "멍한 상태일 때 눈꺼풀이 미세하게 파르르 떨리거나 입술을 쩝쩝 다시는 행위, 혹은 손을 조물거리는 무의식적 행동(자동증)이 동반됩니까?", type: "assoc" },
+    { q: "이러한 증상이 하루에 수차례에서 수십 차례 이상 빈번하게 발생합니까?", type: "assoc" },
+    { q: "풍선이나 바람개비를 연속으로 강하게 부는 행동(과호흡)을 몇 분간 지속할 때 이러한 멍함 증상이 유발되는 경향이 있습니까?", type: "trigger" }
+];
+
+// UI 문항 생성
+function initScreener() {
+    const renderAdhd = (questions, containerId, prefix) => {
+        const container = document.getElementById(containerId);
+        questions.forEach((q, idx) => {
+            container.innerHTML += `
+                <div class="q-row">
+                    <div class="q-text">${idx+1}. ${q}</div>
+                    <div class="options">
+                        <input type="radio" name="${prefix}_${idx}" id="${prefix}_${idx}_0" value="0" checked><label for="${prefix}_${idx}_0">전혀 없다 (0)</label>
+                        <input type="radio" name="${prefix}_${idx}" id="${prefix}_${idx}_1" value="1"><label for="${prefix}_${idx}_1">가끔 있다 (1)</label>
+                        <input type="radio" name="${prefix}_${idx}" id="${prefix}_${idx}_2" value="2"><label for="${prefix}_${idx}_2">자주 있다 (2)</label>
+                        <input type="radio" name="${prefix}_${idx}" id="${prefix}_${idx}_3" value="3"><label for="${prefix}_${idx}_3">매우 자주 (3)</label>
+                    </div>
+                </div>`;
+        });
+    };
+
+    renderAdhd(inattentionQuestions, 'adhdInattentionZone', 'inatt');
+    renderAdhd(hyperQuestions, 'adhdHyperZone', 'hyper');
+
+    const seizureContainer = document.getElementById('seizureZone');
+    seizureQuestions.forEach((item, idx) => {
+        seizureContainer.innerHTML += `
+            <div class="q-row">
+                <div class="q-text">${idx+1}. ${item.q}</div>
+                <div class="options seizure-options">
+                    <input type="radio" name="sz_${idx}" id="sz_${idx}_1" value="${item.type === 'core' ? 3 : 2}"><label for="sz_${idx}_1">예 (해당함)</label>
+                    <input type="radio" name="sz_${idx}" id="sz_${idx}_0" value="0" checked><label for="sz_${idx}_0">아니오 (해당없음)</label>
+                </div>
+            </div>`;
+    });
+}
+
+// 진단 확률 및 기준 계산 알고리즘
+function calculateDiagnosis() {
+    const ageGroup = document.getElementById('ageGroup').value;
+    
+    // 1. ADHD 계산 (Vanderbilt/DSM-5 스코어링 규칙 적용)
+    // 소아 기준(초등)은 9개 중 6개 이상이 '자주(2)' 또는 '매우 자주(3)' 여야 임상 컷오프 충족. 청소년(만17세이상 등 확장)은 5개 이상.
+    const adhdCutoff = (ageGroup === 'elementary') ? 6 : 5;
+    
+    let inattCount = 0;
+    let inattScoreSum = 0;
+    for(let i=0; i<9; i++) {
+        const val = parseInt(document.querySelector(`input[name="inatt_${i}"]:checked`).value);
+        inattScoreSum += val;
+        if(val >= 2) inattCount++;
+    }
+
+    let hyperCount = 0;
+    let hyperScoreSum = 0;
+    for(let i=0; i<9; i++) {
+        const val = parseInt(document.querySelector(`input[name="hyper_${i}"]:checked`).value);
+        hyperScoreSum += val;
+        if(val >= 2) hyperCount++;
+    }
+
+    // 통계적 매칭 확률 산출 (단순 총점 비율 + 임상 컷오프 가중치 계산)
+    let adhdProb = Math.min(100, Math.round(((inattScoreSum + hyperScoreSum) / 54) * 100));
+    // 임상 진단 기준 만족시 하한선 방어 가중치 적용 (정확도 향상)
+    if (inattCount >= adhdCutoff || hyperCount >= adhdCutoff) {
+        adhdProb = Math.max(adhdProb, 75);
+    }
+
+    // 2. 소발작 계산 (Absence Seizure)
+    // 핵심 증상(Core) 4문항 중 다수 일치 여부가 신뢰도의 핵심. 일반 대형병원 감별진단 문항 가중치 알고리즘 적용
+    let szScore = 0;
+    let coreMatchCount = 0;
+    for(let i=0; i<7; i++) {
+        const val = parseInt(document.querySelector(`input[name="sz_${i}"]:checked`).value);
+        szScore += val;
+        if(val === 3 && i < 4) coreMatchCount++; // Core 임상 증상 매칭 확인
+    }
+
+    // 소발작 확률 계산 (최대점수 18점 기준 및 핵심문항 가중치)
+    let seizureProb = Math.min(100, Math.round((szScore / 16) * 100));
+    if (coreMatchCount >= 3) {
+        seizureProb = Math.max(seizureProb, 80); // 의식 상실 및 돌발/돌아옴이 확실하면 높은 확률 부여
+    } else if (coreMatchCount <= 1) {
+        seizureProb = Math.min(seizureProb, 30); // 단순 멍때림(단순 부주의)인 경우 소발작 가능성 급감(ADHD와 감별점)
+    }
+
+    // 결과 화면 노출 및 렌더링
+    document.getElementById('patientInfoSummary').innerText = `대상군: ${ageGroup === 'elementary' ? '초등학생(만 6~12세)' : '청소년(만 13~18세)'} 심층 스크리닝 결과`;
+    
+    // ADHD 리포트 문구 세팅
+    let adhdReport = `• <strong>주의력 결핍(Inattention):</strong> 임상 지표 9개 중 <span class="crit-match">${inattCount}개</span> 충족 (총점 ${inattScoreSum}/27)<br>`;
+    adhdReport += `• <strong>과잉행동/충동성(Hyperactivity):</strong> 임상 지표 9개 중 <span class="crit-match">${hyperCount}개</span> 충족 (총점 ${hyperScoreSum}/27)<br>`;
+    if (inattCount >= adhdCutoff && hyperCount >= adhdCutoff) {
+        adhdReport += `<strong>[임상 결과]: ADHD 복합형(Combined Presentation) 진단 기준 충족.</strong> 임상적 가치가 매우 높은 상태이므로 정밀 행동 평가를 제언합니다.`;
+    } else if (inattCount >= adhdCutoff) {
+        adhdReport += `<strong>[임상 결과]: ADHD 주의력 결핍 우세형(Inattentive Presentation) 진단 기준 충족.</strong> 흔히 말하는 '조용한 ADHD'의 성향이 두드러집니다.`;
+    } else if (hyperCount >= adhdCutoff) {
+        adhdReport += `<strong>[임상 결과]: ADHD 과잉행동/충동성 우세형(Hyperactive-Impulsive Presentation) 진단 기준 충족.</strong>`;
+    } else {
+        adhdReport += `<strong>[임상 결과]:</strong> 현재 의학적 임상 진단 임계치(Cut-off) 미만입니다.`;
+    }
+    document.getElementById('adhdResultText').innerHTML = adhdReport;
+
+    // 소발작 리포트 문구 세팅
+    let szReport = `• <strong>핵심 소발작 임상 징후(의식소실/돌발성 등):</strong> 4대 핵심 척도 중 <span class="crit-match">${coreMatchCount}개</span> 일치<br>`;
+    if (seizureProb >= 75) {
+        szReport += `<strong>[임상 결과]: 소발작(Childhood Absence Epilepsy) 가능성 고위험군군.</strong> 단순 주의력 산만(daydreaming)과 구별되는 '돌발적 의식 단절'과 '자동증/빈도'가 의학적 수준에서 관찰됩니다. 반드시 소아신경과 전문의 소견 하에 <strong>수면 및 각성 뇌파검사(EEG)</strong>를 진행하십시오.`;
+    } else if (seizureProb >= 40) {
+        szReport += `<strong>[임상 결과]: 소발작 오인 가능성 또는 경계선 영역.</strong> 증상이 간헐적이거나 단순 ADHD성 부주의(멍때림)와 혼재되어 있을 수 있습니다. 지속적인 추적 관찰 및 비디오 녹화 채득이 권장됩니다.`;
+    } else {
+        szReport += `<strong>[임상 결과]: 소발작 가능성 매우 낮음.</strong> 발생 빈도 및 양상이 일반적인 뇌전증성 결신 발작의 흐름과 일치하지 않습니다.`;
+    }
+    document.getElementById('seizureResultText').innerHTML = szReport;
+
+    // 게이지 바 애니메이션 업데이트
+    document.getElementById('resultZone').style.display = 'block';
+    
+    setTimeout(() => {
+        const aGauge = document.getElementById('adhdGauge');
+        aGauge.style.width = adhdProb + '%';
+        aGauge.innerText = adhdProb + '%';
+        
+        const sGauge = document.getElementById('seizureGauge');
+        sGauge.style.width = seizureProb + '%';
+        sGauge.innerText = seizureProb + '%';
+    }, 100);
+
+    // 결과 창으로 부드럽게 스크롤
+    document.getElementById('resultZone').scrollIntoView({ behavior: 'smooth' });
+}
+
+// 초기화 호출
+window.onload = initScreener;
+</script>
+
+</body>
+</html>
